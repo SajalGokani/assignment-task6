@@ -25,12 +25,22 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     web: {
         favicon: './assets/favicon.png',
     },
-    plugins: [
+plugins: [
         [
             'expo-image-picker',
             {
                 photosPermission: 'The app accesses your photos to let you add them to events.',
                 cameraPermission: 'The app accesses your camera to let you add pictures to events.',
+            },
+        ],
+        [
+            'expo-build-properties',
+            {
+                android: {
+                    gradleProperties: {
+                        'org.gradle.jvmargs': '-Xmx4096m -XX:MaxMetaspaceSize=1024m -Xss4m',
+                    },
+                },
             },
         ],
     ],
